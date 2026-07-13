@@ -1,5 +1,7 @@
 # AskBot — Chatbot for FAQs
+🔗 **Live Demo:** [Try AskBot here](https://codealpha-faqchatbot-l2mi.onrender.com/)
 
+> ⚠️ Hosted on Render's free tier — first load may take 10-20 seconds if the app was idle.
 **CodeAlpha AI Internship — Task 2**
 
 A simple chatbot I built that answers frequently asked questions using
