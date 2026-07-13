@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AskBot — FAQ Chatbot</title>
+<style>
+  :root{
+    --bg: #0f1620;
+    --panel: #16202c;
+    --bubble-bot: #1c2833;
+    --bubble-user: linear-gradient(135deg, #4fd1c5, #7c6ef2);
+    --accent: #4fd1c5;
+    --text: #e8edf2;
+    --text-dim: #93a2b3;
+    --border: #263241;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background: radial-gradient(circle at 80% -10%, #1a2b3d 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px 16px;
+  }
+  .chat-card{
+    width:100%;
+    max-width: 560px;
+    height: 640px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+  .chat-header{
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow{
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight:600;
+  }
+  .chat-header h1{
+    margin: 4px 0 2px;
+    font-size: 20px;
+  }
+  .chat-header .sub{
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .chat-body{
+    flex:1;
+    overflow-y:auto;
+    padding: 18px;
+    display:flex;
+    flex-direction:column;
+    gap: 12px;
+  }
+  .bubble{
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height:1.45;
+    white-space: pre-wrap;
+  }
+  .bubble.bot{
+    background: var(--bubble-bot);
+    border: 1px solid var(--border);
+    align-self:flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .bubble.user{
+    background: var(--bubble-user);
+    color: #0f1620;
+    font-weight:600;
+    align-self:flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .confidence{
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+  .suggestions{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 8px;
+    padding: 0 18px 12px;
+  }
+  .chip{
+    background: var(--bubble-bot);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor:pointer;
+  }
+  .chip:hover{ color: var(--accent); border-color: var(--accent); }
+  .chat-input{
+    display:flex;
+    gap: 10px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  input[type="text"]{
+    flex:1;
+    background: var(--bubble-bot);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  input[type="text"]:focus{ outline: 2px solid var(--accent); }
+  button.send{
+    background: linear-gradient(135deg, var(--accent), #7c6ef2);
+    color: #0f1620;
+    border:none;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .typing{
+    font-size: 12px;
+    color: var(--text-dim);
+    padding-left: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="chat-card">
+    <div class="chat-header">
+      <div class="eyebrow">CodeAlpha · AI Internship · Task 2</div>
+      <h1>AskBot</h1>
+      <div class="sub">Ask me anything about the internship program.</div>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+      <div class="bubble bot">Hi! I can answer questions about the CodeAlpha internship — tasks, submission, certificates, and more. Try me!</div>
+    </div>
+
+    <div class="suggestions" id="suggestions">
+      {% for q in sample_questions %}
+        <div class="chip" onclick="askSuggested(this)">{{ q }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type your question..." autocomplete="off">
+      <button class="send" id="sendBtn">Send</button>
+    </div>
+  </div>
+
+<script>
+  const chatBody = document.getElementById('chatBody');
+  const userInput = document.getElementById('userInput');
+  const sendBtn = document.getElementById('sendBtn');
+
+  function addBubble(text, sender, confidence=null){
+    const bubble = document.createElement('div');
+    bubble.classList.add('bubble', sender);
+    bubble.textContent = text;
+    if(confidence !== null){
+      const conf = document.createElement('div');
+      conf.classList.add('confidence');
+      conf.textContent = `match confidence: ${confidence}`;
+      bubble.appendChild(conf);
+    }
+    chatBody.appendChild(bubble);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  async function sendMessage(text){
+    if(!text.trim()) return;
+    addBubble(text, 'user');
+    userInput.value = '';
+
+    const typing = document.createElement('div');
+    typing.className = 'typing';
+    typing.textContent = 'AskBot is typing...';
+    chatBody.appendChild(typing);
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    try{
+      const res = await fetch('/ask', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      typing.remove();
+      if(data.error){
+        addBubble(data.error, 'bot');
+      } else {
+        addBubble(data.answer, 'bot', data.confidence);
+      }
+    } catch(err){
+      typing.remove();
+      addBubble('Network error — please try again.', 'bot');
+    }
+  }
+
+  sendBtn.addEventListener('click', () => sendMessage(userInput.value));
+  userInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') sendMessage(userInput.value);
+  });
+
+  function askSuggested(el){
+    sendMessage(el.textContent);
+  }
+</script>
+</body>
+</html>

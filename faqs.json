@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What is CodeAlpha?",
+    "answer": "CodeAlpha is a software development company that offers internship programs giving students real-world, hands-on project experience."
+  },
+  {
+    "question": "How long is the internship?",
+    "answer": "The internship duration is mentioned in your offer letter — typically it runs for a fixed number of weeks during which you complete your assigned tasks."
+  },
+  {
+    "question": "How many tasks do I need to complete?",
+    "answer": "You need to complete a minimum of two out of the four tasks listed for your domain to be eligible for the completion certificate."
+  },
+  {
+    "question": "Where do I submit my completed project?",
+    "answer": "You submit your completed task through the Submission Form shared in your respective WhatsApp group."
+  },
+  {
+    "question": "Do I need to post my project on LinkedIn?",
+    "answer": "Yes, you should post a video explanation of your project on LinkedIn along with your GitHub repository link, and tag @CodeAlpha."
+  },
+  {
+    "question": "What should I name my GitHub repository?",
+    "answer": "Name your GitHub repository as CodeAlpha_ProjectName, replacing 'ProjectName' with the actual name of your project."
+  },
+  {
+    "question": "Will I get a certificate?",
+    "answer": "Yes, once you complete the minimum required tasks, you will receive a QR-verified Internship Completion Certificate."
+  },
+  {
+    "question": "What if I only complete one task?",
+    "answer": "Submitting only one task is considered incomplete, and a certificate will not be issued in that case."
+  },
+  {
+    "question": "How can I contact CodeAlpha for support?",
+    "answer": "You can reach CodeAlpha via WhatsApp, email at services@codealpha.tech, or through their official website www.codealpha.tech."
+  },
+  {
+    "question": "Is there placement support after the internship?",
+    "answer": "Yes, CodeAlpha offers job opportunities and placement support, along with resume building support, based on your performance."
+  }
+]
