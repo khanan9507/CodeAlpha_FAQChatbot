@@ -48,3 +48,6 @@ Python, Flask, scikit-learn (TF-IDF + cosine similarity), HTML/CSS/JavaScript
 ## About this project
 This project was built as part of my **CodeAlpha AI Internship**, under
 **Task 2: Chatbot for FAQs**.
+---
+
+**Author:** Chaudhari Khanan Amit
